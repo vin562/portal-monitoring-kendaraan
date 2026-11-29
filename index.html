@@ -6,61 +6,61 @@
 <title>Monitoring Portal Tol</title>
 <style>
 :root{
-  color-scheme:light;
-  --bg:#f1eee6;
-  --surface:#fffefa;
-  --surface-soft:#f8f6f0;
-  --line:#d9d4c9;
-  --line-strong:#bcb6aa;
-  --text:#252923;
-  --muted:#59615b;
-  --accent:#2456a6;
-  --accent-soft:#eaf0fa;
-  --green:#245d39;
-  --green-bg:#e7f2e8;
-  --green-line:#a9cbb0;
-  --red:#842b26;
-  --red-bg:#fae9e5;
-  --red-line:#d8a39c;
-  --amber:#72500b;
-  --amber-bg:#fff3d4;
-  --amber-line:#d8bd79;
-  --led-off:#a6aaa5;
+  color-scheme:dark;
+  --bg:#191c1a;
+  --surface:#232725;
+  --surface-soft:#2b302d;
+  --line:#3a413d;
+  --line-strong:#58615b;
+  --text:#f2f1e9;
+  --muted:#c0c6c0;
+  --accent:#8fc6ff;
+  --accent-deep:#17324b;
+  --green:#b1e6ba;
+  --green-bg:#173626;
+  --green-line:#487553;
+  --red:#ffb4a9;
+  --red-bg:#421f1d;
+  --red-line:#9b5149;
+  --amber:#ffdf91;
+  --amber-bg:#3e3218;
+  --amber-line:#8d7132;
+  --led-off:#626a65;
   --white:#ffffff;
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 header{border-bottom:1px solid var(--line);background:var(--surface)}
-.head-inner{max-width:1320px;margin:auto;padding:25px 32px 23px;display:flex;align-items:center;gap:16px}
-.brand-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:.77rem;font-weight:800;letter-spacing:.04em}
+.head-inner{max-width:1320px;margin:auto;padding:26px 34px 25px;display:flex;align-items:center;gap:17px}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:.77rem;font-weight:800;letter-spacing:.04em}
 .heading-copy{min-width:0}
-.eyebrow{margin:0 0 3px;color:var(--accent);font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-header h1{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:730;letter-spacing:-.035em;line-height:1.2}
-.wrap{max-width:1320px;margin:auto;padding:27px 32px 40px}
+.eyebrow{margin:0 0 4px;color:var(--accent);font-size:.67rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+header h1{margin:0;font-size:clamp(1.3rem,2.4vw,1.85rem);font-weight:720;letter-spacing:-.035em;line-height:1.2}
+.wrap{max-width:1320px;margin:auto;padding:28px 34px 42px}
 
-#koneksi{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 16px;margin-bottom:16px;background:var(--red-bg);border:1px solid var(--red-line);border-left:4px solid var(--red);color:var(--red);font-size:.9rem;font-weight:680;transition:background .2s,border-color .2s,color .2s}
+#koneksi{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px 16px;margin-bottom:15px;background:var(--red-bg);border:1px solid var(--red-line);border-left:4px solid var(--red);color:var(--red);font-size:.86rem;font-weight:680;letter-spacing:.005em}
 #koneksi .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
 #koneksi.on{background:var(--green-bg);border-color:var(--green-line);border-left-color:var(--green);color:var(--green)}
 #koneksi.on .dot{background:var(--green)}
 #koneksi.off .dot{background:var(--red)}
-#alert{display:none;margin-bottom:16px;padding:14px 18px;border:1px solid var(--red-line);border-left:4px solid var(--red);background:var(--red-bg);color:var(--red);font-weight:760;text-align:left;animation:kedip 1.5s ease-in-out infinite}
-.alert-mark{width:25px;height:25px;display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:.9rem;font-weight:850}
-#alert button{float:right;margin-left:12px;background:var(--white);color:var(--red);border-color:var(--red-line);white-space:nowrap}
-@keyframes kedip{50%{background:var(--surface);border-color:var(--red)}}
+#alert{display:none;position:relative;margin-bottom:15px;padding:14px 112px 14px 17px;border:1px solid var(--red-line);border-left:4px solid var(--red);background:var(--red-bg);color:var(--red);font-weight:760;text-align:left;animation:kedip 1.15s ease-in-out infinite}
+.alert-mark{width:25px;height:25px;display:inline-grid;place-items:center;vertical-align:middle;margin-right:8px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:.9rem;font-weight:800}
+#alert button{position:absolute;top:50%;right:13px;transform:translateY(-50%);background:var(--surface);color:var(--red);border-color:var(--red-line);white-space:nowrap}
+@keyframes kedip{50%{background:var(--surface);border-color:var(--red-line)}}
 
 .row{display:grid;gap:14px;margin-bottom:14px}
-.row1{grid-template-columns:minmax(0,1.65fr) minmax(190px,.78fr) minmax(230px,1fr)}
+.row1{grid-template-columns:minmax(0,1.7fr) minmax(185px,.78fr) minmax(235px,1fr)}
 .row2{grid-template-columns:repeat(4,minmax(0,1fr))}
 .card{min-width:0;min-height:164px;padding:21px 22px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
-.card h3{margin:0 0 18px;color:var(--muted);font-size:.69rem;font-weight:760;letter-spacing:.15em;line-height:1.3}
-.card.utama{position:relative;min-height:224px;padding:24px 27px 21px;border-color:var(--line-strong);border-top:3px solid var(--accent);background:var(--surface)}
+.card h3{margin:0 0 18px;color:var(--muted);font-size:.67rem;font-weight:760;letter-spacing:.15em;line-height:1.35}
+.card.utama{position:relative;min-height:232px;padding:25px 28px 22px;border-color:var(--line-strong);border-top:3px solid var(--accent);background:var(--surface)}
 .utama h3{margin-bottom:20px;color:var(--accent)}
-.angka{font-size:clamp(3.35rem,7.5vw,6.1rem);font-weight:760;line-height:.98;letter-spacing:-.065em;font-variant-numeric:tabular-nums lining-nums}
+.angka{font-size:clamp(3.5rem,7.8vw,6.3rem);font-weight:740;line-height:.98;letter-spacing:-.065em;font-variant-numeric:tabular-nums lining-nums}
 .utama .angka{color:var(--text)}
-.sedang{font-size:1.32rem;font-weight:740;letter-spacing:-.02em}
-.satuan{margin-top:auto;padding-top:16px;color:var(--muted);font-size:.84rem}
-.limit-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.limit-rule{width:24px;height:2px;background:var(--accent)}
+.sedang{font-size:1.3rem;font-weight:740;letter-spacing:-.02em}
+.satuan{margin-top:auto;padding-top:16px;color:var(--muted);font-size:.83rem}
+.limit-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.limit-rule{width:25px;height:2px;background:var(--accent)}
 #batas{color:var(--text);font-variant-numeric:tabular-nums}
 .hijau{color:var(--green)}
 .merah{color:var(--red)}
@@ -68,20 +68,20 @@ header h1{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:730;letter-
 .sensor-card{border-top:2px solid var(--line-strong)}
 .sensor-card #ir{margin-top:3px}
 .status-card{border-top:2px solid var(--line-strong)}
-.badge{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;min-height:36px;padding:7px 11px;border:1px solid var(--line-strong);background:var(--surface-soft);color:var(--text);font-size:.87rem;font-weight:780;letter-spacing:.035em;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;min-height:36px;padding:7px 11px;border:1px solid var(--line-strong);background:var(--surface-soft);color:var(--text);font-size:.82rem;font-weight:780;letter-spacing:.025em;overflow-wrap:anywhere}
 .badge.ok{border-color:var(--green-line);background:var(--green-bg);color:var(--green)}
 .badge.proses{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}
 .badge.bad{border-color:var(--red-line);background:var(--red-bg);color:var(--red)}
 .kaki{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);color:var(--text);font-size:.84rem;font-weight:620}
-.lampu{display:flex;gap:19px;margin-top:12px}
-.lampu i{position:relative;width:11px;height:11px;border:1px solid var(--line-strong);border-radius:50%;background:var(--led-off)}
-.lampu i::after{position:absolute;top:15px;left:50%;color:var(--muted);font-size:.58rem;font-style:normal;letter-spacing:.08em;transform:translateX(-50%)}
+.lampu{display:flex;gap:25px;margin-top:12px;padding:0 3px 13px}
+.lampu i{position:relative;width:12px;height:12px;border:1px solid var(--line-strong);border-radius:50%;background:var(--led-off)}
+.lampu i::after{position:absolute;top:17px;left:50%;color:var(--muted);font-size:.57rem;font-style:normal;font-weight:700;letter-spacing:.075em;transform:translateX(-50%)}
 .lampu .r::after{content:"MERAH"}.lampu .y::after{content:"KUNING"}.lampu .g::after{content:"HIJAU"}
 .lampu .r.on{border-color:var(--red);background:var(--red)}
 .lampu .y.on{border-color:var(--amber);background:var(--amber)}
 .lampu .g.on{border-color:var(--green);background:var(--green)}
 
-.stat-card{min-height:146px;padding:19px 21px}
+.stat-card{min-height:150px;padding:19px 21px}
 .stat-card h3{margin-bottom:20px}
 .stat-card .angka{font-size:2.55rem!important}
 .stat-card.lulus{border-top:2px solid var(--green-line)}
@@ -91,28 +91,28 @@ header h1{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:730;letter-
 .counter{font-variant-numeric:tabular-nums lining-nums}
 .card-action{margin-top:auto;padding-top:17px}
 
-button{min-height:38px;padding:8px 12px;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:var(--white);font:inherit;font-size:.81rem;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-button:hover{background:var(--text);border-color:var(--text)}
+button{min-height:38px;padding:8px 12px;border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:var(--bg);font:inherit;font-size:.81rem;font-weight:730;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+button:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button.bahaya{border-color:var(--red-line);background:var(--red-bg);color:var(--red)}
-button.bahaya:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+button.bahaya:hover{background:var(--red);border-color:var(--red);color:var(--bg)}
 button.kecil{min-height:32px;padding:5px 9px;border-color:var(--line-strong);background:var(--surface);color:var(--text);font-size:.75rem;white-space:nowrap}
-button.kecil:hover{background:var(--surface-soft);border-color:var(--text)}
+button.kecil:hover{background:var(--surface-soft);border-color:var(--accent);color:var(--text)}
 
 .riwayat{min-height:0;padding:0;border-top:2px solid var(--line-strong)}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 21px;border-bottom:1px solid var(--line)}
-.rhead h3{margin:0;color:var(--text);font-size:.72rem;letter-spacing:.14em}
+.rhead h3{margin:0;color:var(--text);font-size:.7rem;letter-spacing:.14em}
 .rhead span{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.78rem}
 #log{max-height:280px;overflow:auto;scrollbar-color:var(--line-strong) var(--surface)}
 #log:empty::after{content:"Belum ada kejadian";display:block;padding:22px;color:var(--muted);font-size:.85rem}
 #log div{padding:12px 21px;border-bottom:1px solid var(--line);color:var(--text);font-size:.84rem;font-variant-numeric:tabular-nums}
 #log div:last-child{border-bottom:0}
-#log .tolak{color:var(--red);font-weight:700}
+#log .tolak{color:var(--red);font-weight:720}
 
 @media(max-width:980px){
-  .head-inner{padding-right:23px;padding-left:23px}
-  .wrap{padding:22px 23px 32px}
-  .row1{grid-template-columns:minmax(0,1.4fr) minmax(180px,.8fr)}
+  .head-inner{padding-right:24px;padding-left:24px}
+  .wrap{padding:23px 24px 34px}
+  .row1{grid-template-columns:minmax(0,1.35fr) minmax(180px,.8fr)}
   .status-card{grid-column:1/-1;min-height:150px}
   .status-card .kaki{display:flex;align-items:center;justify-content:space-between;gap:18px}
   .lampu{margin-top:0;margin-right:8px}
@@ -120,24 +120,24 @@ button.kecil:hover{background:var(--surface-soft);border-color:var(--text)}
 }
 @media(max-width:600px){
   .head-inner{padding:19px 17px}
-  .brand-mark{width:34px;height:34px}
-  .wrap{padding:17px 15px 26px}
-  #koneksi{align-items:flex-start;padding:12px 13px;font-size:.83rem}
+  .brand-mark{width:36px;height:36px}
+  .wrap{padding:17px 15px 27px}
+  #koneksi{align-items:flex-start;padding:12px 13px;font-size:.82rem}
   #koneksi .dot{margin-top:5px}
-  #alert{padding:13px;font-size:.86rem}
-  #alert button{margin-left:8px}
+  #alert{padding:13px 88px 13px 13px;font-size:.84rem}
+  #alert button{right:8px;min-height:34px;padding:6px 9px;font-size:.76rem}
   .row{gap:11px;margin-bottom:11px}
   .row1{grid-template-columns:1fr 1fr}
-  .card.utama{grid-column:1/-1;min-height:198px;padding:21px}
+  .card.utama{grid-column:1/-1;min-height:202px;padding:21px}
   .utama .angka{font-size:clamp(3.2rem,16vw,5rem)}
   .sensor-card,.status-card{min-height:158px;padding:17px}
   .status-card{grid-column:1/-1}
   .row2{gap:11px}
-  .stat-card{min-height:133px;padding:16px}
-  .stat-card h3{font-size:.63rem;letter-spacing:.1em}
+  .stat-card{min-height:135px;padding:16px}
+  .stat-card h3{font-size:.62rem;letter-spacing:.09em}
   .stat-card .angka{font-size:2.25rem!important}
   .card-action{padding-top:13px}
-  .card-action button{font-size:.74rem;padding:8px 9px}
+  .card-action button{font-size:.73rem;padding:8px 9px}
   .rhead{align-items:flex-start;padding:15px;flex-direction:column;gap:10px}
   .rhead span{width:100%;justify-content:space-between;gap:8px}
   #log div{padding:11px 15px;font-size:.8rem}
