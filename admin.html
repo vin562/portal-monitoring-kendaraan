@@ -22,7 +22,7 @@ main{max-width:1320px;margin:auto;padding:20px 28px 36px}
 #alert{display:none;position:relative;margin-bottom:16px;padding:14px 100px 14px 18px;background:var(--rb);border:1px solid #8c3a35;border-left:5px solid var(--rd);border-radius:4px;font-weight:650;color:#ffc2bb}
 .alert-mark{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:var(--rd);color:#fff;font-weight:800;font-size:.8rem}
 #alert button{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
-.g{display:grid;gap:16px;margin-bottom:16px}
+.grid{display:grid;gap:16px;margin-bottom:16px}
 .g1{grid-template-columns:minmax(260px,1fr) minmax(0,1.5fr) minmax(260px,1.1fr)}
 .g2{grid-template-columns:repeat(3,minmax(0,1fr))}
 .p{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--ln);border-radius:6px;padding:16px 20px;display:flex;flex-direction:column;min-width:0}
@@ -92,7 +92,7 @@ button.kecil:hover{background:var(--p2)}
 <main>
   <div id="alert"></div>
 
-  <div class="g g1">
+  <div class="grid g1">
     <section class="p">
       <h3>Berat Kendaraan</h3>
       <div class="gauge">
@@ -122,7 +122,7 @@ button.kecil:hover{background:var(--p2)}
     </section>
   </div>
 
-  <div class="g g2">
+  <div class="grid g2">
     <section class="p"><h3>Sensor IR</h3><div class="big" id="ir">-</div><div class="sub">Deteksi kendaraan di palang</div></section>
     <section class="p"><h3>Buzzer</h3><div class="big" id="buzzer">MATI</div><div class="act"><button onclick="aktifSuara()">Aktifkan suara alarm</button></div></section>
     <section class="p"><h3>Status Koneksi</h3>
@@ -170,7 +170,6 @@ function bip() {
 }
 
 function hapusRiwayat() { $("log").innerHTML = ""; }
-/
 function logAdd(teks, kelas) {
   const d = document.createElement("div");
   if (kelas) d.className = kelas;
@@ -190,7 +189,6 @@ function resetData() {
     else logAdd("Perintah reset dikirim, menunggu ESP32...");
   });
 }
-/
 function updateKoneksi() {
   const k = $("koneksi"), t = $("koneksiTeks");
   const stale = Date.now() - lastChange > 15000;
