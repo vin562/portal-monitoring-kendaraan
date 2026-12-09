@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitoring Portal Tol - User</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1626;--p:#11243b;--p2:#16304d;--ln:#244a73;--ln2:#33669b;--tx:#e8f0f8;--mu:#8fa9c4;--ac:#3fa9f5;--gr:#34c76b;--gb:#0f3a2a;--rd:#ef5a4c;--rb:#43191a;--am:#f2b632;--ab:#40330f;--off:#2a3d52}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#143156,var(--bg) 70%);color:var(--tx);font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+.top{display:flex;align-items:center;gap:16px;padding:14px 28px;background:#0c1c31;border-bottom:1px solid var(--ln)}
+.logo{width:40px;height:40px;display:grid;place-items:center;background:var(--ac);color:#06111f;font-weight:800;font-size:.8rem;border-radius:6px}
+.top h1{margin:0;font-size:1.3rem;font-weight:650;letter-spacing:.01em}
+.top small{display:block;color:var(--mu);font-size:.76rem}
+.role{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--mu);font-size:.8rem}
+.tag{padding:3px 10px;border:1px solid var(--ln2);border-radius:4px;color:var(--tx);font-weight:600}
+#koneksi{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;border:1px solid #7a3532;background:var(--rb);color:#ffb3aa;font-size:.78rem;font-weight:600}
+#koneksi::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rd)}
+#koneksi.on{border-color:#1f7a47;background:var(--gb);color:#8ff0b4}
+#koneksi.on::before{background:var(--gr)}
+main{max-width:1320px;margin:auto;padding:20px 28px 36px}
+#alert{display:none;position:relative;margin-bottom:16px;padding:14px 100px 14px 18px;background:var(--rb);border:1px solid #8c3a35;border-left:5px solid var(--rd);border-radius:4px;font-weight:650;color:#ffc2bb}
+.alert-mark{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:var(--rd);color:#fff;font-weight:800;font-size:.8rem}
+#alert button{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.g{display:grid;gap:16px;margin-bottom:16px}
+.g1{grid-template-columns:minmax(260px,1fr) minmax(0,1.5fr) minmax(260px,1.1fr)}
+.g2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--ln);border-radius:6px;padding:16px 20px;display:flex;flex-direction:column;min-width:0}
+.p>h3{margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--ln);font-size:.95rem;font-weight:600;color:#cfe0f1}
+.gauge{position:relative;width:100%;max-width:280px;margin:0 auto}
+.gauge svg{display:block;width:100%}
+.trk{fill:none;stroke:var(--off);stroke-width:16;stroke-linecap:round}
+#arc{fill:none;stroke:var(--gr);stroke-width:16;stroke-linecap:round;stroke-dasharray:251.3;stroke-dashoffset:251.3;transition:stroke-dashoffset .5s,stroke .3s}
+.gv{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+#berat{font-size:clamp(2.6rem,5vw,3.4rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.gv span{display:block;color:var(--mu);font-size:.8rem;margin-top:2px}
+.lim{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;color:var(--mu);font-size:.82rem}
+.lim b{color:var(--tx);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stat{padding:2px 16px;border-left:1px solid var(--ln);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.stat:first-child{border:0;padding-left:0}
+.stat label{display:block;color:var(--mu);font-size:.8rem;line-height:1.3;min-height:2.6em}
+.stat .angka{font-size:clamp(2.2rem,4.2vw,3.2rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.hijau{color:var(--gr)}.merah{color:var(--rd)}
+.bar{display:flex;height:8px;margin-top:20px;border-radius:4px;overflow:hidden;background:var(--off)}
+.bar i{display:block;height:100%;transition:width .4s}
+#bl{background:var(--gr)}#bt{background:var(--rd)}
+.barinfo{display:flex;justify-content:space-between;margin-top:7px;font-size:.78rem;color:var(--mu)}
+.act{margin-top:auto;padding-top:16px}
+.badge{align-self:flex-start;padding:9px 16px;border:1px solid var(--ln2);border-radius:4px;background:#0c1c31;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.badge.ok{border-color:#1f7a47;background:var(--gb);color:#8ff0b4}
+.badge.proses{border-color:#8a6a14;background:var(--ab);color:var(--am)}
+.badge.bad{border-color:#8c3a35;background:var(--rb);color:#ffb3aa}
+.led{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.led div{display:flex;align-items:center;gap:8px;padding:9px 12px;border-left:1px solid var(--ln);font-size:.8rem;color:var(--mu)}
+.led div:first-child{border:0}
+.led i{width:12px;height:12px;border-radius:50%;background:var(--off);flex:none}
+.led .r.on{background:var(--rd);box-shadow:0 0 8px var(--rd)}.led .y.on{background:var(--am);box-shadow:0 0 8px var(--am)}.led .g.on{background:var(--gr);box-shadow:0 0 8px var(--gr)}
+#palang{margin-top:auto;padding-top:14px;font-weight:600}
+.big{font-size:1.5rem;font-weight:700}
+.sub{color:var(--mu);font-size:.8rem;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln);font-size:.88rem}
+.row:last-child{border:0}
+.pill{padding:3px 12px;border-radius:3px;font-size:.76rem;font-weight:700;background:var(--rb);color:#ffb3aa}
+.pill.on{background:var(--gb);color:#8ff0b4}
+button{padding:8px 14px;border:1px solid var(--ac);border-radius:4px;background:var(--ac);color:#06111f;font:inherit;font-size:.8rem;font-weight:650;cursor:pointer}
+button:hover{background:#7cc4f8}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.bahaya{background:transparent;border-color:#8c3a35;color:#ff9d92}
+button.bahaya:hover{background:var(--rd);color:#fff}
+button.kecil{padding:4px 10px;background:transparent;border-color:var(--ln2);color:var(--tx)}
+button.kecil:hover{background:var(--p2)}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--ln)}
+.rh h3{margin:0;font-size:.95rem;font-weight:600;color:#cfe0f1}
+.rh span{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:.78rem}
+#log{max-height:260px;overflow:auto}
+#log:empty::after{content:"Belum ada kejadian";display:block;padding:14px 0;color:var(--mu)}
+#log div{padding:8px 0 8px 18px;position:relative;border-bottom:1px solid #1b3856;font-size:.84rem;font-variant-numeric:tabular-nums}
+#log div::before{content:"";position:absolute;left:3px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+#log .tolak{color:#ffb3aa;font-weight:650}#log .tolak::before{background:var(--rd)}
+@media(max-width:1000px){.g1{grid-template-columns:1fr 1fr}.g1 .p:nth-child(2){order:-1;grid-column:1/-1}.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.top{padding:12px 16px;flex-wrap:wrap}.role{margin-left:0;width:100%;justify-content:space-between}main{padding:14px 14px 28px}.g1,.g2{grid-template-columns:1fr}.stat{padding:2px 8px}#alert{padding-right:14px}#alert button{position:static;transform:none;display:block;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">K1</div>
+  <div><h1>Monitoring Kapasitas Kendaraan</h1><small>Portal Tol - pemantauan berat kendaraan</small></div>
+  <div class="role"><span>Diperbarui <b id="jam">--:--:--</b></span><span class="tag">User</span><div id="koneksi" class="off"><span id="koneksiTeks">Menghubungkan ke server...</span></div></div>
+</header>
+<main>
+  <div id="alert"></div>
+
+  <div class="g g1">
+    <section class="p">
+      <h3>Berat Kendaraan</h3>
+      <div class="gauge">
+        <svg viewBox="0 0 200 112" aria-hidden="true"><path class="trk" d="M20 100A80 80 0 0 1 180 100"/><path id="arc" d="M20 100A80 80 0 0 1 180 100"/></svg>
+        <div class="gv"><div id="berat">0.0</div><span>gram</span></div>
+      </div>
+      <div class="lim"><span>Batas maksimal</span><span><b id="batas">-</b> g</span></div>
+    </section>
+
+    <section class="p">
+      <h3>Rekap Kendaraan</h3>
+      <div class="stats">
+        <div class="stat"><label>Kendaraan lolos</label><div class="angka hijau" id="lolos">0</div></div>
+        <div class="stat"><label>Kendaraan tidak lolos</label><div class="angka merah" id="tolak">0</div></div>
+        <div class="stat"><label>Total kendaraan</label><div class="angka" id="total">0</div></div>
+      </div>
+      <div class="bar"><i id="bl" style="width:0"></i><i id="bt" style="width:0"></i></div>
+      <div class="barinfo"><span>Lolos <b id="pl">0%</b></span><span>Tidak lolos <b id="pt">0%</b></span></div>
+      
+    </section>
+
+    <section class="p">
+      <h3>Status Kendaraan</h3>
+      <div class="badge" id="status">-</div>
+      <div class="led" aria-label="Indikator LED"><div><i class="r" id="lr"></i>Merah</div><div><i class="y" id="ly"></i>Kuning</div><div><i class="g" id="lg"></i>Hijau</div></div>
+      <div id="palang">Palang: -</div>
+    </section>
+  </div>
+
+  <div class="g g2">
+    <section class="p"><h3>Sensor IR</h3><div class="big" id="ir">-</div><div class="sub">Deteksi kendaraan di palang</div></section>
+    <section class="p"><h3>Buzzer</h3><div class="big" id="buzzer">MATI</div><div class="act"><button onclick="aktifSuara()">Aktifkan suara alarm</button></div></section>
+    <section class="p"><h3>Status Koneksi</h3>
+      <div class="row"><span>Server MQTT</span><span class="pill" id="pSrv">OFFLINE</span></div>
+      <div class="row"><span>ESP32</span><span class="pill" id="pEsp">OFFLINE</span></div>
+    </section>
+  </div>
+
+  <section class="p">
+    <div class="rh"><h3>Riwayat Kejadian</h3><span>Sejak halaman dibuka</span></div>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const MQTT_URL  = "wss://d7e7c9be.ala.asia-southeast1.emqxsl.com:8084/mqtt";
+const MQTT_USER = "dashboard";
+const MQTT_PASS = "123456";
+
+const TOPIC_DATA   = "portal/tol/data";
+const TOPIC_STATUS = "portal/tol/status";
+const TOPIC_CMD    = "portal/tol/cmd";
+
+const $ = id => document.getElementById(id);
+
+let lastAlert = null, audioCtx = null, prevStatus = "";
+let lastChange = 0, serverOnline = false, adaData = false, espOnline = false, lastReset = null;
+
+function aktifSuara() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  bip();
+  alert("Suara alarm aktif");
+}
+
+function bip() {
+  if (!audioCtx) return;
+  [0, 0.35, 0.7].forEach(t => {
+    const o = audioCtx.createOscillator();
+    o.frequency.value = 880;
+    o.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t);
+    o.stop(audioCtx.currentTime + t + 0.2);
+  });
+}
+
+
+function logAdd(teks, kelas) {
+  const d = document.createElement("div");
+  if (kelas) d.className = kelas;
+  d.textContent = new Date().toLocaleTimeString() + " - " + teks;
+  $("log").prepend(d);
+}
+
+
+function updateKoneksi() {
+  const k = $("koneksi"), t = $("koneksiTeks");
+  const stale = Date.now() - lastChange > 15000;
+  const espOk = serverOnline && adaData && espOnline && lastChange !== 0 && !stale;
+  $("pSrv").textContent = serverOnline ? "ONLINE" : "OFFLINE";
+  $("pSrv").className = "pill" + (serverOnline ? " on" : "");
+  $("pEsp").textContent = espOk ? "ONLINE" : "OFFLINE";
+  $("pEsp").className = "pill" + (espOk ? " on" : "");
+  if (!serverOnline) { k.className = "off"; t.textContent = "Terputus dari server"; return; }
+  if (!adaData)      { k.className = "off"; t.textContent = "Belum ada data dari ESP32"; return; }
+  if (!espOnline)    { k.className = "off"; t.textContent = "ESP32 OFFLINE (tidak terhubung ke server)"; return; }
+  if (lastChange === 0) { k.className = "off"; t.textContent = "Menunggu data langsung dari ESP32..."; return; }
+  if (stale) { k.className = "off"; t.textContent = "ESP32 OFFLINE (tidak mengirim data)"; }
+  else { k.className = "on"; t.textContent = "ESP32 online - data real-time"; }
+}
+setInterval(updateKoneksi, 1000);
+
+function tampilkan(d) {
+  const berat = Number(d.berat), batas = Number(d.batas);
+  $("berat").textContent = berat.toFixed(1);
+  $("batas").textContent = isNaN(batas) ? "-" : batas.toFixed(0);
+  const r = (batas > 0) ? Math.min(Math.max(berat / batas, 0), 1) : 0;
+  const arc = $("arc");
+  arc.style.strokeDashoffset = 251.3 * (1 - r);
+  arc.style.stroke = berat > batas ? "var(--rd)" : r > 0.8 ? "var(--am)" : "var(--gr)";
+  $("jam").textContent = new Date().toLocaleTimeString();
+
+  const ir = $("ir");
+  ir.textContent = d.ir ? "TERDETEKSI" : "KOSONG";
+  ir.className = "big " + (d.ir ? "hijau" : "");
+
+  const st = $("status");
+  st.textContent = d.status;
+  st.className = "badge " + (/DITOLAK|GANGGUAN/.test(d.status) ? "bad" : /MENIMBANG/.test(d.status) ? "proses" : /LOLOS/.test(d.status) ? "ok" : "");
+  $("palang").textContent = "Palang: " + d.palang;
+  $("lr").className = "r" + (d.led_r ? " on" : "");
+  $("ly").className = "y" + (d.led_y ? " on" : "");
+  $("lg").className = "g" + (d.led_g ? " on" : "");
+
+  const tot = d.lolos + d.ditolak;
+  $("lolos").textContent = d.lolos;
+  $("tolak").textContent = d.ditolak;
+  $("total").textContent = tot;
+  const pl = tot ? Math.round(d.lolos / tot * 100) : 0, pt = tot ? 100 - pl : 0;
+  $("bl").style.width = pl + "%"; $("bt").style.width = pt + "%";
+  $("pl").textContent = pl + "%"; $("pt").textContent = pt + "%";
+  $("buzzer").textContent = d.buzzer ? "BERBUNYI" : "MATI";
+  $("buzzer").className = "big " + (d.buzzer ? "merah" : "");
+
+  if (lastReset === null) lastReset = d.resetId;
+  if (d.resetId !== lastReset) {
+    lastReset = d.resetId;
+    $("log").innerHTML = "";
+    prevStatus = "";
+    $("alert").style.display = "none";
+    document.title = "Monitoring Portal Tol";
+    logAdd("Data direset: jumlah lolos dan tidak lolos kembali ke 0");
+  }
+
+  if (d.status !== prevStatus) { logAdd(d.status); prevStatus = d.status; }
+
+  if (lastAlert === null) lastAlert = d.alertId;
+  if (d.alertId !== lastAlert) {
+    lastAlert = d.alertId;
+    bip();
+    const a = $("alert");
+    const bt = Number(d.beratDitolak).toFixed(1);
+    a.style.display = "block";
+    a.innerHTML = '<span class="alert-mark" aria-hidden="true">!</span><span>KENDARAAN TIDAK LOLOS! Berat ' + bt + ' g melebihi batas ' + Number(d.batas).toFixed(0) + ' g</span>' +
+      '<button onclick="this.parentNode.style.display=\'none\';document.title=\'Monitoring Portal Tol\'">Tutup</button>';
+    logAdd("NOTIFIKASI: kendaraan ditolak (" + bt + " g)", "tolak");
+    if ("Notification" in window && Notification.permission === "granted")
+      new Notification("Kendaraan tidak lolos", { body: "Berat " + bt + " g melebihi batas" });
+    document.title = "(!) KENDARAAN DITOLAK";
+  }
+}
+
+const client = mqtt.connect(MQTT_URL, {
+  clientId: "web-" + Math.random().toString(16).slice(2, 10),
+  username: MQTT_USER,
+  password: MQTT_PASS,
+  clean: true,
+  reconnectPeriod: 2000,
+  connectTimeout: 8000
+});
+
+client.on("connect", () => {
+  serverOnline = true;
+  client.subscribe([TOPIC_DATA, TOPIC_STATUS], { qos: 0 });
+  updateKoneksi();
+});
+client.on("reconnect", () => { serverOnline = false; updateKoneksi(); });
+client.on("close",     () => { serverOnline = false; updateKoneksi(); });
+client.on("offline",   () => { serverOnline = false; updateKoneksi(); });
+client.on("error", e => { console.error("MQTT error:", e && e.message); });
+
+client.on("message", (topic, payload, packet) => {
+  const teks = payload.toString();
+  if (topic === TOPIC_STATUS) {
+    espOnline = (teks === "online");
+    if (!espOnline) lastChange = 0;
+    updateKoneksi();
+    return;
+  }
+  if (topic === TOPIC_DATA) {
+    let d;
+    try { d = JSON.parse(teks); } catch (e) { return; }
+    adaData = true;
+    if (!packet.retain) lastChange = Date.now();
+    tampilkan(d);
+    updateKoneksi();
+  }
+});
+
+if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+</script>
+</body>
+</html>
